@@ -153,7 +153,9 @@ function Install-Mod {
     $zip = Join-Path $temp "eac.zip"
     Write-Host "Downloading commit $short ..."
     Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/$Repo/zip/$sha" -OutFile $zip
-    Expand-Archive -LiteralPath $zip -DestinationPath $temp
+    # .NET directly: Expand-Archive fails in Windows PowerShell when PSModulePath also lists PowerShell 7's modules.
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::ExtractToDirectory($zip, $temp)
     $source = Get-ChildItem -LiteralPath $temp -Directory | Select-Object -First 1
     foreach ($dir in $ContentDirs) {
       if (-not (Test-Path -LiteralPath (Join-Path $source.FullName $dir))) { throw "The download has no $dir folder." }
