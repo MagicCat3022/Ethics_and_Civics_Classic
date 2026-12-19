@@ -26,7 +26,9 @@ param(
 )
 $Repo = "MagicCat3022/Ethics_and_Civics_Classic"
 $ModKey = "eac_magiccat"
-$ModName = "Ethics and Civics Classic (MagicCat fixes)"
+# The name matches the Workshop mod: the UI Overhaul patch depends on it by name, and saves list mods by name.
+# Only one of the two copies is enabled in a playset. The version names the build.
+$ModName = "Ethics and Civics Classic"
 $WorkshopId = "1100284147"
 $WorkshopRegistryId = "mod/ugc_$WorkshopId.mod"
 $RegistryId = "mod/$ModKey.mod"
@@ -170,7 +172,7 @@ function Install-Mod {
   }
 
   $descriptor = @(
-    "version=`"magiccat-$short`"",
+    "version=`"MagicCat fixes $short`"",
     "name=`"$ModName`"",
     "tags={",
     "`t`"Overhaul`"",
@@ -204,7 +206,7 @@ function Install-Mod {
         if (-not $playset) { throw "The launcher has no active playset. Create one with your mods, close the launcher, and run the installer again." }
         $workshop = (Get-Sql $db "SELECT * FROM mods WHERE steamId = ?1" @($WorkshopId)) | Select-Object -First 1
         $ours = (Get-Sql $db "SELECT id FROM mods WHERE gameRegistryId = ?1" @($RegistryId)) | Select-Object -First 1
-        $version = "magiccat-$short"
+        $version = "MagicCat fixes $short"
         if ($ours) {
           $ourId = $ours["id"]
           [void](Get-Sql $db "UPDATE mods SET displayName = ?2, version = ?3, dirPath = ?4, status = 'ready_to_play', source = 'local' WHERE id = ?1" @($ourId, $ModName, $version, $modDir))
@@ -237,7 +239,7 @@ function Install-Mod {
         } elseif (-not $manifest.playset) {
           $manifest.playset = [ordered]@{ id = $playsetId; name = $playset["name"]; replacedModId = $null; modId = $ourId; backup = $backup }
         }
-        Write-Host "Playset '$($playset["name"])' uses $ModName in place of the Workshop Ethics and Civics Classic."
+        Write-Host "Playset '$($playset["name"])' uses the MagicCat fixes build in place of the Workshop Ethics and Civics Classic."
       } catch {
         try { [void](Get-Sql $db "ROLLBACK") } catch { }
         throw
@@ -250,9 +252,9 @@ function Install-Mod {
 
   [IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding($false)))
   Write-Host ""
-  Write-Host "Installed $ModName, commit $short." -ForegroundColor Green
-  Write-Host "Every player needs this same commit ($short). The launcher shows it as the mod's version."
-  Write-Host "Keep your Steam subscription to Ethics and Civics Classic: the UI Overhaul patch still lists it as a dependency."
+  Write-Host "Installed $ModName (MagicCat fixes), commit $short." -ForegroundColor Green
+  Write-Host "Every player needs this same commit ($short). The launcher shows it as the mod's version, 'MagicCat fixes $short'."
+  Write-Host "Keep your Steam subscription to the Workshop Ethics and Civics Classic: -Uninstall switches the playset back to it."
 }
 
 function Uninstall-Mod {
@@ -294,7 +296,7 @@ function Uninstall-Mod {
   foreach ($path in @((Join-Path $modRoot $ModKey), (Join-Path $modRoot "$ModKey.mod"), $manifestPath)) {
     if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Recurse -Force }
   }
-  Write-Host "Removed $ModName. The playset uses the Workshop Ethics and Civics Classic again." -ForegroundColor Green
+  Write-Host "Removed the MagicCat fixes build. The playset uses the Workshop Ethics and Civics Classic again." -ForegroundColor Green
 }
 
 & {
