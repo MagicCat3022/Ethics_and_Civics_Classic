@@ -34,7 +34,7 @@ $ModName = "Ethics and Civics Classic"
 $WorkshopId = "1100284147"
 $WorkshopRegistryId = "mod/ugc_$WorkshopId.mod"
 $RegistryId = "mod/$ModKey.mod"
-$ContentDirs = @("common", "events", "gfx", "interface", "localisation", "prescripted_countries")
+$ContentDirs = @("common", "events", "flags", "gfx", "interface", "localisation", "prescripted_countries")
 # Extra local mods shipped in this branch. Each goes at the end of the playset's load order.
 $Extras = @(
   [ordered]@{ Key = "eac_magiccat_purity"; Name = "MagicCat MP fix: Genetic Perfection"; Source = "magiccat_extras/purity_fix"; Tag = "Fixes" }
