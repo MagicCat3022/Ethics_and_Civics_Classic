@@ -1,5 +1,7 @@
 # Installs Ethics and Civics Classic with MagicCat's multiplayer fixes as a local Stellaris mod and puts it in
-# place of the Workshop Ethics and Civics Classic in the active launcher playset.
+# place of the Workshop Ethics and Civics Classic in the active launcher playset. It also installs the
+# "MagicCat MP fix: Genetic Perfection" mod at the end of the load order. That mod replaces Gigastructural
+# Engineering's copy of common/inline_scripts/pop_categories/social_classes_triggered_modifiers.txt.
 #
 # From PowerShell, newest version:
 #   irm https://raw.githubusercontent.com/MagicCat3022/Ethics_and_Civics_Classic/magiccat-play/install.ps1 | iex
@@ -10,7 +12,7 @@
 # -UserDir    the Stellaris user folder (default Documents\Paradox Interactive\Stellaris)
 # -Ref        the branch, tag or commit to install (default magiccat-play)
 # -NoPlayset  install the mod files only; leave the launcher playset and dlc_load.json alone
-# -Uninstall  remove the mod and put the Workshop Ethics and Civics Classic back in the playset
+# -Uninstall  remove both mods and put the Workshop Ethics and Civics Classic back in the playset
 #
 # Runs in Windows PowerShell 5.1 and PowerShell 7. Needs no administrator rights. Close the Paradox launcher and
 # Stellaris first. Before it changes the launcher database, the installer copies it to
@@ -33,6 +35,10 @@ $WorkshopId = "1100284147"
 $WorkshopRegistryId = "mod/ugc_$WorkshopId.mod"
 $RegistryId = "mod/$ModKey.mod"
 $ContentDirs = @("common", "events", "gfx", "interface", "localisation", "prescripted_countries")
+# Extra local mods shipped in this branch. Each goes at the end of the playset's load order.
+$Extras = @(
+  [ordered]@{ Key = "eac_magiccat_purity"; Name = "MagicCat MP fix: Genetic Perfection"; Source = "magiccat_extras/purity_fix"; Tag = "Fixes" }
+)
 
 $SqliteSource = @"
 using System;
@@ -137,6 +143,63 @@ function Set-DlcLoadEntry([string]$Path, [string]$From, [string]$To) {
   return $true
 }
 
+function Write-Descriptors([string]$ModRoot, [string]$Key, [string]$Name, [string]$Version, [string]$Tag, [bool]$Picture) {
+  $lines = @("version=`"$Version`"", "name=`"$Name`"", "tags={", "`t`"$Tag`"", "}")
+  if ($Picture) { $lines += "picture=`"thumbnail.png`"" }
+  $lines += "supported_version=`"v4.6.*`""
+  $descriptor = $lines -join "`n"
+  $dir = Join-Path $ModRoot $Key
+  $utf8 = New-Object Text.UTF8Encoding($false)
+  [IO.File]::WriteAllText((Join-Path $dir "descriptor.mod"), $descriptor + "`n", $utf8)
+  [IO.File]::WriteAllText((Join-Path $ModRoot "$Key.mod"), $descriptor + "`npath=`"" + ($dir -replace "\\", "/") + "`"`n", $utf8)
+}
+
+function Get-DirSize([string]$Dir) {
+  $sum = (Get-ChildItem -LiteralPath $Dir -Recurse -File | Measure-Object -Property Length -Sum).Sum
+  if ($sum) { return [string][int64]$sum } else { return "0" }
+}
+
+# Finds or creates the launcher's mods row for a local mod, in the shape the launcher writes for local mods.
+function Set-LocalModRow([IntPtr]$Db, [string]$RegistryKey, [string]$Name, [string]$Version, [string]$Tag, [string]$Dir) {
+  $tags = "[`"$Tag`"]"
+  $size = Get-DirSize $Dir
+  $row = (Get-Sql $Db "SELECT id FROM mods WHERE gameRegistryId = ?1" @($RegistryKey)) | Select-Object -First 1
+  if ($row) {
+    [void](Get-Sql $Db "UPDATE mods SET displayName = ?2, version = ?3, tags = ?4, dirPath = ?5, size = ?6, status = 'ready_to_play', source = 'local' WHERE id = ?1" @($row["id"], $Name, $Version, $tags, $Dir, $size))
+    return $row["id"]
+  }
+  $id = [Guid]::NewGuid().ToString()
+  [void](Get-Sql $Db ("INSERT INTO mods (id, gameRegistryId, displayName, version, tags, requiredVersion, dirPath, status, source, " +
+      "createdDate, size, isMetadataApplied, metadataStatus, keepLatest) " +
+      "VALUES (?1, ?2, ?3, ?4, ?5, 'v4.6.*', ?6, 'ready_to_play', 'local', ?7, ?8, 0, 'not_applied', 1)") `
+      @($id, $RegistryKey, $Name, $Version, $tags, $Dir, [string][DateTimeOffset]::UtcNow.ToUnixTimeSeconds(), $size))
+  return $id
+}
+
+function Add-PlaysetEnd([IntPtr]$Db, [string]$PlaysetId, [string]$ModId) {
+  if ((Get-Sql $Db "SELECT 1 AS x FROM playsets_mods WHERE playsetId = ?1 AND modId = ?2" @($PlaysetId, $ModId)).Count -gt 0) { return }
+  $max = (Get-Sql $Db "SELECT COALESCE(MAX(position), -1) AS p FROM playsets_mods WHERE playsetId = ?1" @($PlaysetId)) | Select-Object -First 1
+  [void](Get-Sql $Db "INSERT INTO playsets_mods (playsetId, modId, enabled, position) VALUES (?1, ?2, 1, ?3)" @($PlaysetId, $ModId, ([int]$max["p"] + 1)))
+}
+
+function Add-DlcLoadEnd([string]$Path, [string]$Entry) {
+  if (-not (Test-Path -LiteralPath $Path)) { return }
+  $json = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json
+  $mods = @($json.enabled_mods)
+  if ($mods -contains $Entry) { return }
+  $json.enabled_mods = @($mods + $Entry)
+  [IO.File]::WriteAllText($Path, ($json | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding($false)))
+}
+
+function Remove-DlcLoadEntry([string]$Path, [string]$Entry) {
+  if (-not (Test-Path -LiteralPath $Path)) { return }
+  $json = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json
+  $mods = @($json.enabled_mods)
+  if ($mods -notcontains $Entry) { return }
+  $json.enabled_mods = @($mods | Where-Object { $_ -ne $Entry })
+  [IO.File]::WriteAllText($Path, ($json | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding($false)))
+}
+
 function Install-Mod {
   $modRoot = Join-Path $UserDir "mod"
   $modDir = Join-Path $modRoot $ModKey
@@ -148,6 +211,7 @@ function Install-Mod {
     -Uri "https://api.github.com/repos/$Repo/commits/$Ref"
   $sha = [string]$commit.sha
   $short = $sha.Substring(0, 8)
+  $version = "MagicCat fixes $short"
 
   $temp = Join-Path ([IO.Path]::GetTempPath()) ("eac-magiccat-" + [Guid]::NewGuid().ToString("N"))
   New-Item -ItemType Directory -Path $temp | Out-Null
@@ -162,28 +226,27 @@ function Install-Mod {
     foreach ($dir in $ContentDirs) {
       if (-not (Test-Path -LiteralPath (Join-Path $source.FullName $dir))) { throw "The download has no $dir folder." }
     }
+    foreach ($extra in $Extras) {
+      if (-not (Test-Path -LiteralPath (Join-Path $source.FullName $extra.Source))) { throw "The download has no $($extra.Source) folder." }
+    }
     if (Test-Path -LiteralPath $modDir) { Remove-Item -LiteralPath $modDir -Recurse -Force }
     New-Item -ItemType Directory -Path $modDir | Out-Null
     foreach ($dir in $ContentDirs) { Copy-Item -LiteralPath (Join-Path $source.FullName $dir) -Destination $modDir -Recurse }
     $thumb = Join-Path $source.FullName "thumbnail.png"
     if (Test-Path -LiteralPath $thumb) { Copy-Item -LiteralPath $thumb -Destination $modDir }
+    foreach ($extra in $Extras) {
+      $extraDir = Join-Path $modRoot $extra.Key
+      if (Test-Path -LiteralPath $extraDir) { Remove-Item -LiteralPath $extraDir -Recurse -Force }
+      New-Item -ItemType Directory -Path $extraDir | Out-Null
+      Get-ChildItem -LiteralPath (Join-Path $source.FullName $extra.Source) |
+        ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $extraDir -Recurse }
+    }
   } finally {
     Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction SilentlyContinue
   }
 
-  $descriptor = @(
-    "version=`"MagicCat fixes $short`"",
-    "name=`"$ModName`"",
-    "tags={",
-    "`t`"Overhaul`"",
-    "}",
-    "picture=`"thumbnail.png`"",
-    "supported_version=`"v4.6.*`""
-  ) -join "`n"
-  $utf8 = New-Object Text.UTF8Encoding($false)
-  [IO.File]::WriteAllText((Join-Path $modDir "descriptor.mod"), $descriptor + "`n", $utf8)
-  [IO.File]::WriteAllText((Join-Path $modRoot "$ModKey.mod"),
-    $descriptor + "`npath=`"" + ($modDir -replace "\\", "/") + "`"`n", $utf8)
+  Write-Descriptors $modRoot $ModKey $ModName $version "Overhaul" (Test-Path -LiteralPath (Join-Path $modDir "thumbnail.png"))
+  foreach ($extra in $Extras) { Write-Descriptors $modRoot $extra.Key $extra.Name $version $extra.Tag $false }
 
   $manifest = [ordered]@{ commit = $sha; ref = $Ref; installed = (Get-Date).ToString("o"); playset = $null; dlcLoad = $false }
   if (Test-Path -LiteralPath $manifestPath) {
@@ -204,21 +267,9 @@ function Install-Mod {
         [void](Get-Sql $db "BEGIN IMMEDIATE")
         $playset = (Get-Sql $db "SELECT id, name FROM playsets WHERE isActive = 1 AND isRemoved = 0 LIMIT 1") | Select-Object -First 1
         if (-not $playset) { throw "The launcher has no active playset. Create one with your mods, close the launcher, and run the installer again." }
-        $workshop = (Get-Sql $db "SELECT * FROM mods WHERE steamId = ?1" @($WorkshopId)) | Select-Object -First 1
-        $ours = (Get-Sql $db "SELECT id FROM mods WHERE gameRegistryId = ?1" @($RegistryId)) | Select-Object -First 1
-        $version = "MagicCat fixes $short"
-        if ($ours) {
-          $ourId = $ours["id"]
-          [void](Get-Sql $db "UPDATE mods SET displayName = ?2, version = ?3, dirPath = ?4, status = 'ready_to_play', source = 'local' WHERE id = ?1" @($ourId, $ModName, $version, $modDir))
-        } else {
-          $ourId = [Guid]::NewGuid().ToString()
-          $now = [string][DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-          [void](Get-Sql $db ("INSERT INTO mods (id, gameRegistryId, displayName, version, tags, requiredVersion, dirPath, status, source, " +
-              "isNew, createdDate, timeUpdated, isMetadataApplied, metadataStatus, keepLatest) " +
-              "VALUES (?1, ?2, ?3, ?4, '[""Overhaul""]', 'v4.6.*', ?5, 'ready_to_play', 'local', 0, ?6, ?6, 0, 'not_applied', 1)") `
-              @($ourId, $RegistryId, $ModName, $version, $modDir, $now))
-        }
         $playsetId = $playset["id"]
+        $workshop = (Get-Sql $db "SELECT id FROM mods WHERE steamId = ?1" @($WorkshopId)) | Select-Object -First 1
+        $ourId = Set-LocalModRow $db $RegistryId $ModName $version "Overhaul" $modDir
         $hasOurs = (Get-Sql $db "SELECT 1 AS x FROM playsets_mods WHERE playsetId = ?1 AND modId = ?2" @($playsetId, $ourId)).Count -gt 0
         $swapped = $false
         if (-not $hasOurs -and $workshop) {
@@ -229,15 +280,16 @@ function Install-Mod {
           }
         }
         if (-not $hasOurs -and -not $swapped) {
-          $max = (Get-Sql $db "SELECT COALESCE(MAX(position), -1) AS p FROM playsets_mods WHERE playsetId = ?1" @($playsetId)) | Select-Object -First 1
-          [void](Get-Sql $db "INSERT INTO playsets_mods (playsetId, modId, enabled, position) VALUES (?1, ?2, 1, ?3)" @($playsetId, $ourId, ([int]$max["p"] + 1)))
+          Add-PlaysetEnd $db $playsetId $ourId
           Write-Host "The Workshop Ethics and Civics Classic is not in playset '$($playset["name"])'. The fixed mod went to the end of the load order: move it above the UI Overhaul Dynamic + Ethics and Civics Classic patch in the launcher." -ForegroundColor Yellow
         }
+        foreach ($extra in $Extras) {
+          $extraId = Set-LocalModRow $db "mod/$($extra.Key).mod" $extra.Name $version $extra.Tag (Join-Path $modRoot $extra.Key)
+          Add-PlaysetEnd $db $playsetId $extraId
+        }
         [void](Get-Sql $db "COMMIT")
-        if ($swapped) {
-          $manifest.playset = [ordered]@{ id = $playsetId; name = $playset["name"]; replacedModId = $workshop["id"]; modId = $ourId; backup = $backup }
-        } elseif (-not $manifest.playset) {
-          $manifest.playset = [ordered]@{ id = $playsetId; name = $playset["name"]; replacedModId = $null; modId = $ourId; backup = $backup }
+        if ($swapped -or -not $manifest.playset) {
+          $manifest.playset = [ordered]@{ id = $playsetId; name = $playset["name"]; replacedModId = $(if ($swapped) { $workshop["id"] } else { $null }); modId = $ourId; backup = $backup }
         }
         Write-Host "Playset '$($playset["name"])' uses the MagicCat fixes build in place of the Workshop Ethics and Civics Classic."
       } catch {
@@ -247,22 +299,21 @@ function Install-Mod {
         [EacSqlite]::Close($db)
       }
     }
-    if (Set-DlcLoadEntry (Join-Path $UserDir "dlc_load.json") $WorkshopRegistryId $RegistryId) { $manifest.dlcLoad = $true }
+    $dlcLoad = Join-Path $UserDir "dlc_load.json"
+    if (Set-DlcLoadEntry $dlcLoad $WorkshopRegistryId $RegistryId) { $manifest.dlcLoad = $true }
+    foreach ($extra in $Extras) { Add-DlcLoadEnd $dlcLoad "mod/$($extra.Key).mod" }
   }
 
   [IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding($false)))
   Write-Host ""
-  Write-Host "Installed $ModName (MagicCat fixes), commit $short." -ForegroundColor Green
-  Write-Host "Every player needs this same commit ($short). The launcher shows it as the mod's version, 'MagicCat fixes $short'."
+  Write-Host "Installed $ModName (MagicCat fixes) and $(($Extras | ForEach-Object { $_.Name }) -join ', '), commit $short." -ForegroundColor Green
+  Write-Host "Every player needs this same commit ($short). The launcher shows it as the mods' version, '$version'."
   Write-Host "Keep your Steam subscription to the Workshop Ethics and Civics Classic: -Uninstall switches the playset back to it."
 }
 
 function Uninstall-Mod {
   $modRoot = Join-Path $UserDir "mod"
   $manifestPath = Join-Path $modRoot "$ModKey.install.json"
-  $manifest = $null
-  if (Test-Path -LiteralPath $manifestPath) { $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json }
-
   $dbPath = Join-Path $UserDir "launcher-v2.sqlite"
   if (Test-Path -LiteralPath $dbPath) {
     $backup = Backup-LauncherDb $dbPath
@@ -284,6 +335,13 @@ function Uninstall-Mod {
         }
         [void](Get-Sql $db "DELETE FROM mods WHERE id = ?1" @($ourId))
       }
+      foreach ($extra in $Extras) {
+        $row = (Get-Sql $db "SELECT id FROM mods WHERE gameRegistryId = ?1" @("mod/$($extra.Key).mod")) | Select-Object -First 1
+        if ($row) {
+          [void](Get-Sql $db "DELETE FROM playsets_mods WHERE modId = ?1" @($row["id"]))
+          [void](Get-Sql $db "DELETE FROM mods WHERE id = ?1" @($row["id"]))
+        }
+      }
       [void](Get-Sql $db "COMMIT")
     } catch {
       try { [void](Get-Sql $db "ROLLBACK") } catch { }
@@ -292,11 +350,17 @@ function Uninstall-Mod {
       [EacSqlite]::Close($db)
     }
   }
-  [void](Set-DlcLoadEntry (Join-Path $UserDir "dlc_load.json") $RegistryId $WorkshopRegistryId)
-  foreach ($path in @((Join-Path $modRoot $ModKey), (Join-Path $modRoot "$ModKey.mod"), $manifestPath)) {
+  $dlcLoad = Join-Path $UserDir "dlc_load.json"
+  [void](Set-DlcLoadEntry $dlcLoad $RegistryId $WorkshopRegistryId)
+  $paths = @((Join-Path $modRoot $ModKey), (Join-Path $modRoot "$ModKey.mod"), $manifestPath)
+  foreach ($extra in $Extras) {
+    Remove-DlcLoadEntry $dlcLoad "mod/$($extra.Key).mod"
+    $paths += @((Join-Path $modRoot $extra.Key), (Join-Path $modRoot "$($extra.Key).mod"))
+  }
+  foreach ($path in $paths) {
     if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Recurse -Force }
   }
-  Write-Host "Removed the MagicCat fixes build. The playset uses the Workshop Ethics and Civics Classic again." -ForegroundColor Green
+  Write-Host "Removed the MagicCat fixes mods. The playset uses the Workshop Ethics and Civics Classic again." -ForegroundColor Green
 }
 
 & {
