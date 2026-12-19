@@ -144,7 +144,9 @@ triggered_pop_group_modifier = {
 	}
 	key = concept_genetic_purity
 	pop_bonus_workforce_mult = @purity_traits_bonus_workforce_mult
-	mult = species.species_traits_purity_count
+	# As a mult, the species variable species_traits_purity_count gives a different result on a save load
+	# than in the running game in 4.6.2 multiplayer; the script value counts the same traits on every machine.
+	mult = species.value:species_traits_purity_count_value
 }
 
 triggered_pop_group_modifier = {
@@ -154,10 +156,13 @@ triggered_pop_group_modifier = {
 			is_purity_authority = yes
 			is_democratic_authority = yes
 		}
+		species = {
+			is_variable_set = species_traits_purity_count
+		}
 	}
 	key = concept_genetic_purity
 	pop_happiness = @purity_traits_happiness
-	mult = species.species_traits_purity_count
+	mult = species.value:species_traits_purity_count_value
 }
 
 triggered_pop_group_modifier = {
