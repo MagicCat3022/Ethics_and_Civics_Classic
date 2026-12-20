@@ -9,10 +9,10 @@ and how we found it.
 
 Every player in a game needs the same commit. Close Stellaris and the Paradox launcher first.
 
-Press Win+R, paste this line and press Enter:
+Press Win+R, paste this line and press Enter. The window stays open and shows the installed commit or the error; close it when done.
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/MagicCat3022/Ethics_and_Civics_Classic/magiccat-play/install.ps1 | iex"
+powershell -NoExit -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/MagicCat3022/Ethics_and_Civics_Classic/magiccat-play/install.ps1 | iex"
 ```
 
 The installer:
