@@ -1,0 +1,154 @@
+# MagicCat fixes build: changes and how we found them
+
+This file covers every change on `magiccat-play` relative to upstream `main` (`902db5b6`), as of
+2026-12-19. The game version is Stellaris 4.6.2. Our mod set: Ethics and Civics Classic (EaC),
+Gigastructural Engineering, Tech Tiers Revealed, UI Overhaul Dynamic with its EaC and Giga
+patches, and Cybrxkhan's namelists.
+
+## 1. Genetic Perfection desync
+
+Commits `e6846a57`, `54e3ff2e`.
+File: `magiccat_extras/purity_fix/common/inline_scripts/pop_categories/social_classes_triggered_modifiers.txt`,
+installed as the local mod "MagicCat MP fix: Genetic Perfection".
+
+### Change
+
+- Both "Species Genetic Perfection" bonuses (`key = concept_genetic_purity`) take their multiplier
+  from vanilla's script value `species_traits_purity_count_value`, which counts the species'
+  traits. Vanilla reads the species variable `species_traits_purity_count` instead.
+- Both bonuses still require that the species has that variable, as vanilla's workforce bonus
+  does.
+- The workforce bonus has no `augment_appreciation` branch.
+- The mod loads last, so its copy of the file replaces EaC's and Gigastructures' copies.
+
+### Why
+
+With the vanilla multiplier, a machine that loads a save computes 0 for the happiness bonus on
+worker and specialist pop groups. A game that keeps running computes the full bonus. Rulers and
+civilians get the full bonus either way. In-game Resync and hotjoin make the clients load the
+host's save, so the clients and the host disagree for any empire with Genetic Perfection.
+
+The happiness gap changes colony stability, stability changes the "High Stability" bonus to job
+output, and job output changes the empire's stockpiles. The game compares stockpiles on the
+monthly update, so the game desynced on the 1st or 2nd of every month (check 75,
+COUNTRY_RESOURCES). In the earlier Goth Mommy game the same bonus moved pops between jobs, which
+showed up as checks 18 (NUM_POP_GROUPS) and 81 (ECONOMY).
+
+### How we found it
+
+1. Campaign BIG BELLAY 5 desynced on 2299.01.01, 2299.02.02 and 2299.03.02. Each time the
+   players used Resync, and the next month desynced again.
+2. We read the names of the desync checks from a table in `stellaris.exe`. Every dump failed
+   only check 75, COUNTRY_RESOURCES. Check 81 (ECONOMY) passed.
+3. drewbogo and DaysAWeek sent their dumps of the same three desyncs with the `send_oos.ps1`
+   command. `oos.py compare` showed that only one AI empire differed: country 69, Connisthian
+   Accord. Every resource in its stockpile was a few units apart.
+4. After each Resync both clients had identical numbers and the host differed. The first desync,
+   after both players hotjoined, gave three different results.
+5. Six agents tested causes in parallel. Pop groups and jobs, ideology state, Gigastructures cost
+   values and storage caps were identical or did not explain the gap. The economy logs showed one
+   difference: the "High Stability" job bonus on three colonies (+30% on the host, +28.31% on
+   the clients). The colonies' stability differed (100 against 97.19), and so did pop group
+   happiness, by 0.15 to 0.25.
+6. The modifier logs gave the source: "Species Genetic Perfection: +15%" on the empire's 52
+   worker and specialist pop groups on the host, and on none of them on the clients. All inputs of
+   the bonus (authority, flags, species traits, variables) were identical in both saves.
+7. The sandbox lab loaded the 2299.01.01 save and logged `modifier:pop_happiness` for every pop
+   group of the empire:
+
+   | Version of the file | Workers and specialists after a load | Robot pop groups |
+   |---|---|---|
+   | Previous patch (vanilla multiplier) | no bonus, same as the clients | no bonus |
+   | Previous patch plus a variable check in the happiness bonus | no bonus, no change | no bonus |
+   | Script value, no variable check | the host's values | +0.075, a bonus the game never gave |
+   | Script value with the variable check (shipped) | the host's values | no bonus |
+
+### Earlier step (`e6846a57`)
+
+The Goth Mommy game desynced because the host alone gave the workforce bonus to one AI empire.
+That empire qualified only through the timed modifier `augment_appreciation`. Dropping that branch
+removed that case. It did not touch the happiness bonus or the multiplier, which caused the
+BIG BELLAY 5 desync.
+
+## 2. Ideology crash
+
+Commits `74f82048`, `e80e849a`, `b4c9e9b7`.
+
+### Change
+
+- `flags/ideologies/ethic_green`, `ethic_industrial`, `ethic_socialism` and `ethic_capitalism`
+  hold ideology flag emblems: 128 px emblems, 24 px copies in `small/`, and a `usage.txt` with
+  `empire = no` and `ideology = yes`. They are copies of vanilla art:
+
+  | Ethic | Emblems copied from |
+  |---|---|
+  | Green | plantoid empire emblems |
+  | Industrial | materialist ideology emblems |
+  | Socialism | egalitarian ideology emblems |
+  | Capitalism | corporate empire emblems |
+
+- `common/random_names/ecc_ideology_names.txt` adds name lists and `ideology_name_format`
+  entries for the four ethics, with English text in
+  `localisation/english/ecc_ideology_names_l_english.yml`.
+- `common/ideologies/ecc_ideology_types.txt`: ecocentric and industrial use
+  `ideologies/ideology_ethic_data` with the environmentalists and manufacturers factions. The
+  `nomad_faction_data` inline script is gone.
+- `install.ps1` copies the `flags` folder.
+
+### Why
+
+Upstream commit `98e390f4` added ideologies for EaC's four ethics. Creating any of them crashed
+the game with a stack overflow. The game picks an ideology's flag emblem from
+`flags/ideologies/ethic_<ethic>/`. When that folder has no emblem left, the game clears its list
+of used emblems and tries again. With no folder at all it retries until the stack runs out.
+
+The name formats give these ideologies a name; without them the game logs "Failed to find name
+format for ideology". The game drops a definition block with `if`/`else`, so ecocentric and
+industrial loaded with no ethic and no faction.
+
+### How we found it
+
+1. Every crash dump was an `EXCEPTION_STACK_OVERFLOW` with one function calling itself about 1000
+   times. The last `error.log` line was "Failed to find name format for ideology".
+2. The lab created each ideology from the console. Name formats alone did not stop the crash. The
+   crash stayed with a vanilla faction, with no inline scripts, with a vanilla ethic category, with
+   added tenets and with faction name formats.
+3. Disassembly of the recursive function in `stellaris.exe` showed a random pick from a pool that
+   clears its used list and calls itself when nothing is left.
+4. The game folder has `flags/ideologies/ethic_<ethic>/` only for the eight vanilla ethics. With
+   the four new folders the lab created all five test ideologies (militarist, ecocentric,
+   industrial, cooperative, competitive) with no crash.
+
+## 3. Bio-Trophy Processing loop
+
+Commits `f361e79a`, `1e0d9245`. File: `common/pop_jobs/ethic_rebuild_jobs.txt`.
+
+### Change
+
+- Bio-Trophy Processing has no `first_come_first_served`.
+- Its weight is 0.005 for bio_trophy and bio_trophy_unemployment pops, which puts it between the
+  civilian job (0) and the bio_trophy job (0.01). For other pops it is 100, so they still take
+  the job and convert.
+
+### Why
+
+EaC's Bio-Trophy Processing excluded pops that were already bio-trophies, so converted pops left
+the job, became civilians, and took the job again. Each round created new pop groups. In a save,
+load and save test the patch cut new pop groups from +63 to +46 and stopped the bio-trophy
+recreation. Host and client dumps of the Goth Mommy desync showed identical flips on both
+machines, so this loop was not that desync's cause.
+
+## 4. Installer
+
+Commits `5301459e`, `ac6640ac`, `33acbf2f`, `e6846a57`, `b4c9e9b7`.
+
+- `install.ps1` downloads the chosen commit as a zip from GitHub, installs it as the local mod
+  `eac_magiccat` and swaps it for the Workshop mod in the active launcher playset (the launcher's
+  SQLite database) and in `dlc_load.json`.
+- The mod's name stays "Ethics and Civics Classic", because patch mods and saves refer to mods by
+  name. Its version shows the installed commit.
+- It also installs `magiccat_extras/purity_fix` as "MagicCat MP fix: Genetic Perfection" at the end
+  of the load order.
+- It extracts with .NET `ZipFile`, because `Expand-Archive` fails in Windows PowerShell when
+  `PSModulePath` also lists PowerShell 7's modules.
+- `install.cmd` runs `install.ps1` from a downloaded copy.
