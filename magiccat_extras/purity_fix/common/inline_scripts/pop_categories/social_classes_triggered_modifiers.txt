@@ -178,7 +178,8 @@ triggered_pop_group_modifier = {
 	}
 	key = origin_evolutionary_predators
 	species_empire_size_mult = -0.01
-	mult = species.species_traits_evopred_count
+	# Script value for the same reason as the Genetic Perfection blocks above.
+	mult = species.value:species_traits_evopred_count_value
 }
 
 triggered_pop_group_modifier = {
