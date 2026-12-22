@@ -183,7 +183,22 @@ which shows "Ruler Resource Output per Enforcer: +10%". The key `auth_cyber_olig
 has no text in the game or the mod. Only the description changes. Upstream `main` has the same
 change in `afb90580`.
 
-## 5. Installer
+## 5. Arcology Project with Megacity Architects
+
+Commit `614142dd`. File: `common/ascension_perks/ethic_rebuild_ascension_perks.txt`.
+
+### Change
+
+Empires with Megacity Architects or Megacity Industries need one other ascension perk for Arcology
+Project, and they do not need the Megacorp DLC. Other empires need two other perks and the DLC. EaC's
+list of civics that block the perk is unchanged.
+
+### Why
+
+EaC replaces the vanilla perk, and its copy lacked vanilla's exception for these two civics. The
+civics' vanilla tooltip promises the perk after one other perk, but EaC always required two.
+
+## 6. Installer
 
 Commits `5301459e`, `ac6640ac`, `33acbf2f`, `e6846a57`, `b4c9e9b7`.
 

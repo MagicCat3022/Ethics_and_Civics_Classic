@@ -73,4 +73,5 @@ The OOS tools live on branch `stellaris-oos-tools`, in `tools/stellaris_oos/` (s
 | Ideologies of the green, industrial, socialism and capitalism ethics have flag emblems. Creating one crashed the game. | `flags/ideologies/ethic_*/` |
 | Those ideologies have name formats, and ecocentric and industrial load with their ethic and faction. | `common/random_names/ecc_ideology_names.txt`, `localisation/english/ecc_ideology_names_l_english.yml`, `common/ideologies/ecc_ideology_types.txt` |
 | Both Synthetic oligarchy authorities show their +10% ruler output per Enforcer. | `common/governments/authorities/EaC_authorities.txt` |
+| Megacity Architects and Megacity Industries can take Arcology Project as their second ascension perk, with or without the Megacorp DLC. | `common/ascension_perks/ethic_rebuild_ascension_perks.txt` |
 | Windows installer for this build. | `install.ps1`, `install.cmd` |
