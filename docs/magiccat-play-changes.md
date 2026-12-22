@@ -138,7 +138,16 @@ load and save test the patch cut new pop groups from +63 to +46 and stopped the 
 recreation. Host and client dumps of the Goth Mommy desync showed identical flips on both
 machines, so this loop was not that desync's cause.
 
-## 4. Installer
+## 4. Synthetic oligarchy tooltip
+
+Commit `3d53587f`. File: `common/governments/authorities/EaC_authorities.txt`.
+
+Both Synthetic oligarchy authorities use the tooltip key `auth_synth_oligarch_ruler_enforcers_tt`,
+which shows "Ruler Resource Output per Enforcer: +10%". The key `auth_cyber_oligarch_ruler_enforcers_tt`
+has no text in the game or the mod. Only the description changes. Upstream `main` has the same
+change in `afb90580`.
+
+## 5. Installer
 
 Commits `5301459e`, `ac6640ac`, `33acbf2f`, `e6846a57`, `b4c9e9b7`.
 

@@ -71,4 +71,5 @@ The OOS tools live on branch `stellaris-oos-tools`, in `tools/stellaris_oos/` (s
 | Genetic Perfection counts the species' traits for its bonus, so every machine computes the same value. Its augment_appreciation workforce branch is dropped. | `magiccat_extras/purity_fix/common/inline_scripts/pop_categories/social_classes_triggered_modifiers.txt` |
 | Ideologies of the green, industrial, socialism and capitalism ethics have flag emblems. Creating one crashed the game. | `flags/ideologies/ethic_*/` |
 | Those ideologies have name formats, and ecocentric and industrial load with their ethic and faction. | `common/random_names/ecc_ideology_names.txt`, `localisation/english/ecc_ideology_names_l_english.yml`, `common/ideologies/ecc_ideology_types.txt` |
+| Both Synthetic oligarchy authorities show their +10% ruler output per Enforcer. | `common/governments/authorities/EaC_authorities.txt` |
 | Windows installer for this build. | `install.ps1`, `install.cmd` |
