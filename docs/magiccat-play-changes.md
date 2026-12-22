@@ -138,6 +138,42 @@ load and save test the patch cut new pop groups from +63 to +46 and stopped the 
 recreation. Host and client dumps of the Goth Mommy desync showed identical flips on both
 machines, so this loop was not that desync's cause.
 
+## 3a. Evolutionary Predators multiplier
+
+Commit `be036153`. Files: `magiccat_extras/purity_fix/common/inline_scripts/pop_categories/social_classes_triggered_modifiers.txt`
+and `common/inline_scripts/pop_categories/social_classes_triggered_modifiers_no_happiness.txt`.
+
+### Change
+
+- The three Evolutionary Predators blocks (`key = origin_evolutionary_predators`,
+  `species_empire_size_mult = -0.01` per trait) take their multiplier from vanilla's script value
+  `species_traits_evopred_count_value`. Vanilla reads the species variable
+  `species_traits_evopred_count`.
+- The blocks still require that the species has that variable.
+- Vanilla's corporate capital block (`commercial_pact_mult` in
+  `inline_scripts/buildings/on_all_capital_buildings.txt`) keeps the variable.
+
+### Why
+
+These blocks use the same variable multiplier as Genetic Perfection. None of our 4.6.2 games had
+an Evolutionary Predators empire. Vanilla refreshes the variable every month (`bio.5118`) and after
+each genetic modification, so the script value gives the same number in normal play.
+
+### How we tested it
+
+1. The lab loaded the BIG BELLAY 5 save of 2299.01.01. A test mod gave four AI empires the
+   origin and mutation authority on 2299.02.01: a corporate empire, a hive mind and two regular
+   empires. It logged `species_empire_size_mult` for every pop group on 2299.03.01. The lab saved
+   on 2299.03.03, loaded that save, and logged the same values from the console.
+2. With the vanilla multiplier, the hive mind's specialists had one Evolutionary Predators term
+   in the running game (-0.26) and two after the load (-0.34). With the script value they had
+   three in both (-0.42).
+3. All other groups matched between the running game and the load in both builds, apart from
+   subspecies that got the variable after the 2299.03.01 log, and pops that changed jobs between
+   the log and the save.
+4. The corporate capital modifier was 0.2 in the running game and after the load, in both
+   builds. The corporate empire's founder species has no variable, so the block adds 0.
+
 ## 4. Synthetic oligarchy tooltip
 
 Commit `3d53587f`. File: `common/governments/authorities/EaC_authorities.txt`.
@@ -157,7 +193,7 @@ Commits `5301459e`, `ac6640ac`, `33acbf2f`, `e6846a57`, `b4c9e9b7`.
 - The mod's name stays "Ethics and Civics Classic", because patch mods and saves refer to mods by
   name. Its version shows the installed commit.
 - It also installs `magiccat_extras/purity_fix` as "MagicCat MP fix: Genetic Perfection" at the end
-  of the load order.
+  of the load order. That mod also holds one of the Evolutionary Predators blocks of section 3a.
 - It extracts with .NET `ZipFile`, because `Expand-Archive` fails in Windows PowerShell when
   `PSModulePath` also lists PowerShell 7's modules.
 - `install.cmd` runs `install.ps1` from a downloaded copy.

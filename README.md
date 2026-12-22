@@ -69,6 +69,7 @@ The OOS tools live on branch `stellaris-oos-tools`, in `tools/stellaris_oos/` (s
 |---|---|
 | Bio-Trophy Processing ranks below the bio_trophy job for bio-trophy pops; other pops still convert. | `common/pop_jobs/ethic_rebuild_jobs.txt` |
 | Genetic Perfection counts the species' traits for its bonus, so every machine computes the same value. Its augment_appreciation workforce branch is dropped. | `magiccat_extras/purity_fix/common/inline_scripts/pop_categories/social_classes_triggered_modifiers.txt` |
+| Evolutionary Predators counts the species' traits for its empire size reduction, so every machine computes the same value. | `magiccat_extras/purity_fix/common/inline_scripts/pop_categories/social_classes_triggered_modifiers.txt`, `common/inline_scripts/pop_categories/social_classes_triggered_modifiers_no_happiness.txt` |
 | Ideologies of the green, industrial, socialism and capitalism ethics have flag emblems. Creating one crashed the game. | `flags/ideologies/ethic_*/` |
 | Those ideologies have name formats, and ecocentric and industrial load with their ethic and faction. | `common/random_names/ecc_ideology_names.txt`, `localisation/english/ecc_ideology_names_l_english.yml`, `common/ideologies/ecc_ideology_types.txt` |
 | Both Synthetic oligarchy authorities show their +10% ruler output per Enforcer. | `common/governments/authorities/EaC_authorities.txt` |
