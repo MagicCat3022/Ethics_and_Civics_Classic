@@ -1,7 +1,7 @@
 # MagicCat fixes build: changes and how we found them
 
 This file covers every change on `magiccat-play` relative to upstream `main` (`0f178ec9`), as of
-2026-12-23. The game version is Stellaris 4.6.2. Our mod set: Ethics and Civics Classic (EaC),
+2026-12-24. The game version is Stellaris 4.6.2. Our mod set: Ethics and Civics Classic (EaC),
 Gigastructural Engineering, Tech Tiers Revealed, UI Overhaul Dynamic with its EaC and Giga
 patches, and Cybrxkhan's namelists.
 
@@ -215,7 +215,37 @@ The link pointed at `trait_latent_psionic_machine`, which is not a trait, so its
 `_desc`. The game paired the stray `$` with the next one, so most of the Effects section showed raw
 key names. Only the text changes.
 
-## 7. Installer
+## 7. Belligerent stance
+
+Commit `5f88364c`. File: `common/policies/ethic_rebuild_policies.txt`.
+
+### Change
+
+Settled empires can pick the Belligerent diplomatic stance. Inward Perfection, homicidal empires and
+the AI-only origin "Your Ladder To The Sky" (`origin_slavers`) cannot.
+
+### Why
+
+A doubled `NOT` around the origin check reversed it, so only `origin_slavers` empires could pick the
+stance. The check is hidden, so the tooltip did not show what blocked the stance.
+
+## 8. Fanatic factions of the EaC ethics
+
+Commit `f2f8a9fe`. File: `common/scripted_triggers/ethic_10_scripted_triggers_forceofwill.txt`.
+
+### Change
+
+- `has_matching_ethic_with_faction` and `owner_follows_faction_ethic_fanatic` include the green,
+  industrial, socialism and capitalism ethics. Factions of these ethics can become fanatic.
+- The same triggers decide who can receive leaked intel, which fanatic factions react when an empire
+  embraces another faction, and which Fallen Empires stay out of the Force of Will war. We read these
+  three effects from the scripts and did not test them in the game.
+
+### Why
+
+The vanilla triggers list only the eight vanilla ethics and return false for any other ethic.
+
+## 9. Installer
 
 Commits `5301459e`, `ac6640ac`, `33acbf2f`, `e6846a57`, `b4c9e9b7`.
 

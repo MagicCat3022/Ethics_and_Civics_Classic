@@ -75,4 +75,6 @@ The OOS tools live on branch `stellaris-oos-tools`, in `tools/stellaris_oos/` (s
 | Both Synthetic oligarchy authorities show their +10% ruler output per Enforcer. | `common/governments/authorities/EaC_authorities.txt` |
 | Megacity Architects and Megacity Industries can take Arcology Project as their second ascension perk, with or without the Megacorp DLC. | `common/ascension_perks/ethic_rebuild_ascension_perks.txt` |
 | The Machine Cult tooltips of machine empires show readable text and a working Latent Machine Spirit link. | `localisation/` |
+| Settled empires can pick the Belligerent diplomatic stance. | `common/policies/ethic_rebuild_policies.txt` |
+| Factions of the green, industrial, socialism and capitalism ethics can become fanatic. | `common/scripted_triggers/ethic_10_scripted_triggers_forceofwill.txt` |
 | Windows installer for this build. | `install.ps1`, `install.cmd` |
