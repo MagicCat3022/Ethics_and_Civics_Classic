@@ -1,7 +1,7 @@
 # MagicCat fixes build: changes and how we found them
 
-This file covers every change on `magiccat-play` relative to upstream `main` (`902db5b6`), as of
-2026-12-19. The game version is Stellaris 4.6.2. Our mod set: Ethics and Civics Classic (EaC),
+This file covers every change on `magiccat-play` relative to upstream `main` (`0f178ec9`), as of
+2026-12-23. The game version is Stellaris 4.6.2. Our mod set: Ethics and Civics Classic (EaC),
 Gigastructural Engineering, Tech Tiers Revealed, UI Overhaul Dynamic with its EaC and Giga
 patches, and Cybrxkhan's namelists.
 
@@ -180,8 +180,8 @@ Commit `3d53587f`. File: `common/governments/authorities/EaC_authorities.txt`.
 
 Both Synthetic oligarchy authorities use the tooltip key `auth_synth_oligarch_ruler_enforcers_tt`,
 which shows "Ruler Resource Output per Enforcer: +10%". The key `auth_cyber_oligarch_ruler_enforcers_tt`
-has no text in the game or the mod. Only the description changes. Upstream `main` has the same
-change in `afb90580`.
+has no text in the game or the mod. Only the description changes. Upstream made the same change in
+`afb90580` and reverted that whole commit in `82adaf68`.
 
 ## 5. Arcology Project with Megacity Architects
 
@@ -198,7 +198,24 @@ list of civics that block the perk is unchanged.
 EaC replaces the vanilla perk, and its copy lacked vanilla's exception for these two civics. The
 civics' vanilla tooltip promises the perk after one other perk, but EaC always required two.
 
-## 6. Installer
+## 6. Machine Cult tooltips
+
+Commits `d058b63c`, `583f81b6`. Files: `localisation/`, in every language that has the text.
+
+### Change
+
+- The Latent Machine Spirit link in the machine version of the civic opens
+  `trait_robot_latent_psionic`.
+- The Forever Cruise version (Cult of the Servitor) has no stray `$` at the start, and its
+  passenger rules start on their own line.
+
+### Why
+
+The link pointed at `trait_latent_psionic_machine`, which is not a trait, so its popup showed only
+`_desc`. The game paired the stray `$` with the next one, so most of the Effects section showed raw
+key names. Only the text changes.
+
+## 7. Installer
 
 Commits `5301459e`, `ac6640ac`, `33acbf2f`, `e6846a57`, `b4c9e9b7`.
 
