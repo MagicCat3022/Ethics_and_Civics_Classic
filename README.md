@@ -77,4 +77,5 @@ The OOS tools live on branch `stellaris-oos-tools`, in `tools/stellaris_oos/` (s
 | The Machine Cult tooltips of machine empires show readable text and a working Latent Machine Spirit link. | `localisation/` |
 | Settled empires can pick the Belligerent diplomatic stance. | `common/policies/ethic_rebuild_policies.txt` |
 | Factions of the green, industrial, socialism and capitalism ethics can become fanatic. | `common/scripted_triggers/ethic_10_scripted_triggers_forceofwill.txt` |
+| Assembly Patterns and Construction Templates each give Tankbound empires +10% automated workforce efficiency. | `common/technology/PrimPlayers_00_eng_tech.txt` |
 | Windows installer for this build. | `install.ps1`, `install.cmd` |

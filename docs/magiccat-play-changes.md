@@ -245,7 +245,22 @@ Commit `f2f8a9fe`. File: `common/scripted_triggers/ethic_10_scripted_triggers_fo
 
 The vanilla triggers list only the eight vanilla ethics and return false for any other ethic.
 
-## 9. Installer
+## 9. Automated workforce of Tankbound empires
+
+Commit `39479b1d`. File: `common/technology/PrimPlayers_00_eng_tech.txt`.
+
+### Change
+
+Assembly Patterns and Construction Templates each give Tankbound empires +10% automated workforce
+efficiency, as in the base game. We read this from the scripts and did not test it in the game.
+
+### Why
+
+EaC's versions of both technologies had only a text line for the bonus, without the modifier. The
+text read its number from `@civic_tankbound_efficiency_mult_halved`, which game version 4.6.2 does
+not define, so the tooltip showed no number.
+
+## 10. Installer
 
 Commits `5301459e`, `ac6640ac`, `33acbf2f`, `e6846a57`, `b4c9e9b7`.
 
