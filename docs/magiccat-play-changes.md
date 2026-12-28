@@ -1,7 +1,7 @@
 # MagicCat fixes build: changes and how we found them
 
-This file covers every change on `magiccat-play` relative to upstream `main` (`0f178ec9`), as of
-2026-12-24. The game version is Stellaris 4.6.2. Our mod set: Ethics and Civics Classic (EaC),
+This file covers every change on `magiccat-play` relative to upstream `main` (`82adaf68`), as of
+2026-12-27. The game version is Stellaris 4.6.2. Our mod set: Ethics and Civics Classic (EaC),
 Gigastructural Engineering, Tech Tiers Revealed, UI Overhaul Dynamic with its EaC and Giga
 patches, and Cybrxkhan's namelists.
 
@@ -260,7 +260,28 @@ EaC's versions of both technologies had only a text line for the bonus, without 
 text read its number from `@civic_tankbound_efficiency_mult_halved`, which game version 4.6.2 does
 not define, so the tooltip showed no number.
 
-## 10. Installer
+## 10. Ideology tenets of the EaC ethics
+
+Branch `feature/custom-ethic-ideologies`, merged here.
+
+### Change
+
+- Ecocentrist, Industrialist, Cooperative and Competitive each have four tenets of their own, plus
+  Propagandism and Strategism. Every ethic can get Voice Abroad.
+- Culture Workers give a bonus for each of the four ethics.
+- Ideological buildings raise attraction to the four ethics.
+- Farmers, Miners, Medical Workers and Traders add ideological reach for the Ecocentrist,
+  Industrialist, Cooperative and Competitive ideologies.
+- Every ethic gains attraction from the followers of its ideology, as in vanilla.
+- Eight sprites cover the `_forceofwill` versions of the four ethics' council agendas.
+
+### Limits
+
+- Seventeen tenets use vanilla icons.
+- Languages other than English show English text for the tenets.
+- Nobody has checked the bonus amounts in play.
+
+## 11. Installer
 
 Commits `5301459e`, `ac6640ac`, `33acbf2f`, `e6846a57`, `b4c9e9b7`.
 
