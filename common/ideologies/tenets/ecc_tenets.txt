@@ -1,0 +1,980 @@
+#==========================
+# Ecocentrist
+#==========================
+
+tenet_untouched_worlds = {
+	ethics = { ethic_green }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			country_tenets_unity_produces_add = 10
+			country_tenets_influence_produces_add = 0.05
+			mult = value:ecc_untouched_world_count
+			fix_key = per_untouched_world
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			planet_pops_upkeep_mult = -0.05
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			country_tenets_unity_produces_add = 20
+			country_tenets_influence_produces_add = 0.1
+			mult = value:ecc_untouched_world_count
+			fix_key = per_untouched_world
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			planet_pops_upkeep_mult = -0.1
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			country_tenets_unity_produces_add = 30
+			country_tenets_influence_produces_add = 0.15
+			mult = value:ecc_untouched_world_count
+			fix_key = per_untouched_world
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			planet_pops_upkeep_mult = -0.15
+		}
+	}
+}
+
+tenet_biophilia = {
+	ethics = { ethic_green }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_society_research_produces_mult = 0.1
+		}
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_nomadic = no }
+			}
+			planet_jobs_society_research_produces_mult = 0.02
+			mult = value:ecc_natural_blocker_count_capped
+			fix_key = per_natural_blocker_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			starbase_collected_system_society_research_mult = 0.2
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_society_research_produces_mult = 0.2
+		}
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_nomadic = no }
+			}
+			planet_jobs_society_research_produces_mult = 0.04
+			mult = value:ecc_natural_blocker_count_capped
+			fix_key = per_natural_blocker_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			starbase_collected_system_society_research_mult = 0.4
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_society_research_produces_mult = 0.3
+		}
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_nomadic = no }
+			}
+			planet_jobs_society_research_produces_mult = 0.06
+			mult = value:ecc_natural_blocker_count_capped
+			fix_key = per_natural_blocker_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			starbase_collected_system_society_research_mult = 0.6
+		}
+	}
+}
+
+tenet_small_footprint = {
+	ethics = { ethic_green }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			empire_size_colonies_mult = -0.15
+			empire_size_districts_mult = -0.15
+			pop_housing_usage_mult = -0.1
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			empire_size_colonies_mult = -0.3
+			empire_size_districts_mult = -0.3
+			pop_housing_usage_mult = -0.2
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			empire_size_colonies_mult = -0.45
+			empire_size_districts_mult = -0.45
+			pop_housing_usage_mult = -0.3
+		}
+	}
+}
+
+tenet_rewilding = {
+	ethics = { ethic_green }
+	first_tier = 1
+
+	tier = {
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_nomadic = no }
+			}
+			planet_jobs_produces_mult = 0.01
+			planet_stability_add = 0.4
+			mult = value:ecc_natural_blocker_count_capped
+			fix_key = per_natural_blocker_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			planet_jobs_produces_mult = 0.03
+			planet_stability_add = 3
+		}
+	}
+
+	tier = {
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_nomadic = no }
+			}
+			planet_jobs_produces_mult = 0.02
+			planet_stability_add = 0.7
+			mult = value:ecc_natural_blocker_count_capped
+			fix_key = per_natural_blocker_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			planet_jobs_produces_mult = 0.06
+			planet_stability_add = 5
+		}
+	}
+
+	tier = {
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_nomadic = no }
+			}
+			planet_jobs_produces_mult = 0.03
+			planet_stability_add = 1
+			mult = value:ecc_natural_blocker_count_capped
+			fix_key = per_natural_blocker_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			planet_jobs_produces_mult = 0.1
+			planet_stability_add = 7
+		}
+	}
+}
+
+inline_script = {
+	script = forceofwill/tenet_propagandism
+	ETHIC = green
+}
+
+tenet_strategism_green = {
+	ethics = { ethic_green }
+	priority = low
+	first_tier = 1
+	swappable_data = {
+		swap_type = {
+			trigger = { is_hive_empire = yes }
+			name = tenet_strategism_hive_green
+			desc = tenet_strategism_hive_desc
+		}
+		swap_type = {
+			trigger = { is_machine_empire = yes }
+			name = tenet_strategism_machine_green
+			desc = tenet_strategism_machine_desc
+		}
+	}
+
+	inline_script = {
+		script = forceofwill/tenet_strategism_tiers_nomad_variant
+		AGENDA = environmental_stewards
+	}
+}
+
+#==========================
+# Industrialist
+#==========================
+
+tenet_full_throttle = {
+	ethics = { ethic_industrial }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_alloys_produces_mult = 0.1
+			pop_environment_tolerance = -0.05
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_alloys_produces_mult = 0.2
+			pop_environment_tolerance = -0.1
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_alloys_produces_mult = 0.3
+			pop_environment_tolerance = -0.15
+		}
+	}
+}
+
+tenet_extraction_mandate = {
+	ethics = { ethic_industrial }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_minerals_produces_mult = 0.1
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			deposit_blockers_cost_mult = -0.1
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			arkship_harvest_resources_produces_mult = 0.1
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_minerals_produces_mult = 0.2
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			deposit_blockers_cost_mult = -0.2
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			arkship_harvest_resources_produces_mult = 0.2
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_minerals_produces_mult = 0.3
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			deposit_blockers_cost_mult = -0.3
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			arkship_harvest_resources_produces_mult = 0.3
+		}
+	}
+}
+
+tenet_industrial_byproducts = {
+	ethics = { ethic_industrial }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			planet_metallurgists_volatile_motes_produces_add = 0.1
+			planet_technician_exotic_gases_produces_add = 0.1
+			country_volatile_motes_produces_mult = 0.05
+			country_exotic_gases_produces_mult = 0.05
+			country_rare_crystals_produces_mult = 0.05
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			planet_miners_rare_crystals_produces_add = 0.1
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			arkship_harvest_resources_rare_crystals_produces_mult = 0.1
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_metallurgists_volatile_motes_produces_add = 0.2
+			planet_technician_exotic_gases_produces_add = 0.2
+			country_volatile_motes_produces_mult = 0.1
+			country_exotic_gases_produces_mult = 0.1
+			country_rare_crystals_produces_mult = 0.1
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			planet_miners_rare_crystals_produces_add = 0.2
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			arkship_harvest_resources_rare_crystals_produces_mult = 0.2
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_metallurgists_volatile_motes_produces_add = 0.3
+			planet_technician_exotic_gases_produces_add = 0.3
+			country_volatile_motes_produces_mult = 0.15
+			country_exotic_gases_produces_mult = 0.15
+			country_rare_crystals_produces_mult = 0.15
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			planet_miners_rare_crystals_produces_add = 0.3
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			arkship_harvest_resources_rare_crystals_produces_mult = 0.3
+		}
+	}
+}
+
+tenet_great_works = {
+	ethics = { ethic_industrial }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			planet_miners_engineering_research_produces_add = 0.3
+			planet_technician_engineering_research_produces_add = 0.3
+			megastructure_build_speed_mult = 0.2
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_miners_engineering_research_produces_add = 0.6
+			planet_technician_engineering_research_produces_add = 0.6
+			megastructure_build_speed_mult = 0.4
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_miners_engineering_research_produces_add = 1
+			planet_technician_engineering_research_produces_add = 1
+			megastructure_build_speed_mult = 0.6
+		}
+	}
+}
+
+inline_script = {
+	script = forceofwill/tenet_propagandism
+	ETHIC = industrial
+}
+
+tenet_strategism_industrial = {
+	ethics = { ethic_industrial }
+	priority = low
+	first_tier = 1
+	swappable_data = {
+		swap_type = {
+			trigger = { is_hive_empire = yes }
+			name = tenet_strategism_hive_industrial
+			desc = tenet_strategism_hive_desc
+		}
+		swap_type = {
+			trigger = { is_machine_empire = yes }
+			name = tenet_strategism_machine_industrial
+			desc = tenet_strategism_machine_desc
+		}
+	}
+
+	inline_script = {
+		script = forceofwill/tenet_strategism_tiers_nomad_variant
+		AGENDA = production_goals
+	}
+}
+
+#==========================
+# Cooperative
+#==========================
+
+tenet_from_each_to_each = {
+	ethics = { ethic_socialism }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			custom_tooltip = tenet_from_each_to_each_1_tt
+		}
+		triggered_pop_group_modifier = {
+			potential = {
+				owner? = { is_gestalt = no }
+				OR = {
+					has_living_standard = { type = living_standard_utopian }
+					has_living_standard = { type = living_standard_shared_burden }
+					has_living_standard = { type = living_standard_community_labor }
+					has_living_standard = { type = living_standard_worker_ownership }
+				}
+			}
+			pop_bonus_workforce_mult = 0.05
+			planet_pops_upkeep_mult = -0.1
+		}
+		triggered_pop_group_modifier = {
+			potential = {
+				owner? = { is_gestalt = no }
+				has_living_standard = { type = living_standard_good }
+			}
+			pop_bonus_workforce_mult = 0.025
+			planet_pops_upkeep_mult = -0.05
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_jobs_produces_mult = 0.03
+			planet_pops_upkeep_mult = -0.1
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			custom_tooltip = tenet_from_each_to_each_2_tt
+		}
+		triggered_pop_group_modifier = {
+			potential = {
+				owner? = { is_gestalt = no }
+				OR = {
+					has_living_standard = { type = living_standard_utopian }
+					has_living_standard = { type = living_standard_shared_burden }
+					has_living_standard = { type = living_standard_community_labor }
+					has_living_standard = { type = living_standard_worker_ownership }
+				}
+			}
+			pop_bonus_workforce_mult = 0.1
+			planet_pops_upkeep_mult = -0.2
+		}
+		triggered_pop_group_modifier = {
+			potential = {
+				owner? = { is_gestalt = no }
+				has_living_standard = { type = living_standard_good }
+			}
+			pop_bonus_workforce_mult = 0.05
+			planet_pops_upkeep_mult = -0.1
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_jobs_produces_mult = 0.06
+			planet_pops_upkeep_mult = -0.2
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			custom_tooltip = tenet_from_each_to_each_3_tt
+		}
+		triggered_pop_group_modifier = {
+			potential = {
+				owner? = { is_gestalt = no }
+				OR = {
+					has_living_standard = { type = living_standard_utopian }
+					has_living_standard = { type = living_standard_shared_burden }
+					has_living_standard = { type = living_standard_community_labor }
+					has_living_standard = { type = living_standard_worker_ownership }
+				}
+			}
+			pop_bonus_workforce_mult = 0.15
+			planet_pops_upkeep_mult = -0.3
+		}
+		triggered_pop_group_modifier = {
+			potential = {
+				owner? = { is_gestalt = no }
+				has_living_standard = { type = living_standard_good }
+			}
+			pop_bonus_workforce_mult = 0.075
+			planet_pops_upkeep_mult = -0.15
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_jobs_produces_mult = 0.1
+			planet_pops_upkeep_mult = -0.3
+		}
+	}
+}
+
+tenet_worker_councils = {
+	ethics = { ethic_socialism }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			planet_farmers_unity_produces_add = 0.5
+			planet_miners_unity_produces_add = 0.5
+			planet_technician_unity_produces_add = 0.5
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			pop_cat_worker_happiness = 0.05
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_stability_add = 3
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_farmers_unity_produces_add = 1
+			planet_miners_unity_produces_add = 1
+			planet_technician_unity_produces_add = 1
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			pop_cat_worker_happiness = 0.1
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_stability_add = 5
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_farmers_unity_produces_add = 1.5
+			planet_miners_unity_produces_add = 1.5
+			planet_technician_unity_produces_add = 1.5
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			pop_cat_worker_happiness = 0.15
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_stability_add = 7
+		}
+	}
+}
+
+tenet_pooled_reserves = {
+	ethics = { ethic_socialism }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			country_resource_max_add = 5000
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			country_consumer_goods_produces_mult = 0.1
+			country_food_produces_mult = 0.1
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_jobs_simple_drone_produces_mult = 0.05
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			country_resource_max_add = 10000
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			country_consumer_goods_produces_mult = 0.2
+			country_food_produces_mult = 0.2
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_jobs_simple_drone_produces_mult = 0.1
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			country_resource_max_add = 15000
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			country_consumer_goods_produces_mult = 0.3
+			country_food_produces_mult = 0.3
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_jobs_simple_drone_produces_mult = 0.15
+		}
+	}
+}
+
+tenet_care_for_all = {
+	ethics = { ethic_socialism }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			pop_healthcare_bonus_workforce_mult = 0.15
+			pop_happiness = 0.03
+		}
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = no
+				is_individual_machine = no
+			}
+			logistic_growth_mult = 0.07
+		}
+		triggered_country_modifier = {
+			potential = { is_individual_machine = yes }
+			planet_pop_assembly_mult = 0.07
+		}
+		triggered_country_modifier = {
+			potential = { is_hive_empire = yes }
+			logistic_growth_mult = 0.12
+		}
+		triggered_country_modifier = {
+			potential = { is_machine_empire = yes }
+			planet_pop_assembly_mult = 0.12
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			pop_healthcare_bonus_workforce_mult = 0.3
+			pop_happiness = 0.06
+		}
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = no
+				is_individual_machine = no
+			}
+			logistic_growth_mult = 0.14
+		}
+		triggered_country_modifier = {
+			potential = { is_individual_machine = yes }
+			planet_pop_assembly_mult = 0.14
+		}
+		triggered_country_modifier = {
+			potential = { is_hive_empire = yes }
+			logistic_growth_mult = 0.24
+		}
+		triggered_country_modifier = {
+			potential = { is_machine_empire = yes }
+			planet_pop_assembly_mult = 0.24
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			pop_healthcare_bonus_workforce_mult = 0.4
+			pop_happiness = 0.1
+		}
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = no
+				is_individual_machine = no
+			}
+			logistic_growth_mult = 0.2
+		}
+		triggered_country_modifier = {
+			potential = { is_individual_machine = yes }
+			planet_pop_assembly_mult = 0.2
+		}
+		triggered_country_modifier = {
+			potential = { is_hive_empire = yes }
+			logistic_growth_mult = 0.35
+		}
+		triggered_country_modifier = {
+			potential = { is_machine_empire = yes }
+			planet_pop_assembly_mult = 0.35
+		}
+	}
+}
+
+inline_script = {
+	script = forceofwill/tenet_propagandism
+	ETHIC = socialism
+}
+
+tenet_strategism_socialism = {
+	ethics = { ethic_socialism }
+	priority = low
+	first_tier = 1
+	swappable_data = {
+		swap_type = {
+			trigger = { is_hive_empire = yes }
+			name = tenet_strategism_hive_socialism
+			desc = tenet_strategism_hive_desc
+		}
+		swap_type = {
+			trigger = { is_machine_empire = yes }
+			name = tenet_strategism_machine_socialism
+			desc = tenet_strategism_machine_desc
+		}
+	}
+
+	inline_script = {
+		script = forceofwill/tenet_strategism_tiers_corp_variant
+		AGENDA = wealth_redistribution
+	}
+}
+
+#==========================
+# Competitive
+#==========================
+
+tenet_venture_capital = {
+	ethics = { ethic_capitalism }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			planet_traders_physics_research_produces_add = 0.4
+			planet_traders_society_research_produces_add = 0.4
+			planet_traders_engineering_research_produces_add = 0.4
+			planet_jobs_trade_produces_mult = 0.05
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_traders_physics_research_produces_add = 0.7
+			planet_traders_society_research_produces_add = 0.7
+			planet_traders_engineering_research_produces_add = 0.7
+			planet_jobs_trade_produces_mult = 0.1
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_traders_physics_research_produces_add = 1
+			planet_traders_society_research_produces_add = 1
+			planet_traders_engineering_research_produces_add = 1
+			planet_jobs_trade_produces_mult = 0.15
+		}
+	}
+}
+
+tenet_climb_the_ladder = {
+	ethics = { ethic_capitalism }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			leader_initial_skill = 1
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			planet_jobs_specialist_produces_mult = 0.03
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_jobs_complex_drone_produces_mult = 0.03
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			leader_initial_skill = 2
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			planet_jobs_specialist_produces_mult = 0.06
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_jobs_complex_drone_produces_mult = 0.06
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			leader_initial_skill = 3
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			planet_jobs_specialist_produces_mult = 0.1
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_jobs_complex_drone_produces_mult = 0.1
+		}
+	}
+}
+
+tenet_open_market = {
+	ethics = { ethic_capitalism }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_trade_produces_mult = 0.01
+			mult = value:ecc_commercial_pact_count_capped
+			fix_key = per_commercial_pact_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			commercial_pact_mult = 0.2
+			branch_office_value_mult = 0.15
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_trade_produces_mult = 0.02
+			mult = value:ecc_commercial_pact_count_capped
+			fix_key = per_commercial_pact_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			commercial_pact_mult = 0.4
+			branch_office_value_mult = 0.3
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_jobs_trade_produces_mult = 0.03
+			mult = value:ecc_commercial_pact_count_capped
+			fix_key = per_commercial_pact_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			commercial_pact_mult = 0.6
+			branch_office_value_mult = 0.45
+		}
+	}
+}
+
+tenet_side_hustle = {
+	ethics = { ethic_capitalism }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			planet_resettlement_unemployed_mult = 0.4
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			planet_civilians_trade_produces_add = 1.5
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_maintenance_drones_trade_produces_add = 1.5
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_resettlement_unemployed_mult = 0.8
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			planet_civilians_trade_produces_add = 3
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_maintenance_drones_trade_produces_add = 3
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_resettlement_unemployed_mult = 1.2
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = no }
+			planet_civilians_trade_produces_add = 4
+		}
+		triggered_country_modifier = {
+			potential = { is_gestalt = yes }
+			planet_maintenance_drones_trade_produces_add = 4
+		}
+	}
+}
+
+inline_script = {
+	script = forceofwill/tenet_propagandism
+	ETHIC = capitalism
+}
+
+tenet_strategism_capitalism = {
+	ethics = { ethic_capitalism }
+	priority = low
+	first_tier = 1
+	swappable_data = {
+		swap_type = {
+			trigger = { is_hive_empire = yes }
+			name = tenet_strategism_hive_capitalism
+			desc = tenet_strategism_hive_desc
+		}
+		swap_type = {
+			trigger = { is_machine_empire = yes }
+			name = tenet_strategism_machine_capitalism
+			desc = tenet_strategism_machine_desc
+		}
+	}
+
+	inline_script = {
+		script = forceofwill/tenet_strategism_tiers_corp_variant
+		AGENDA = quarterly_budget_review
+	}
+}
+
+#==========================
+# All ethics
+#==========================
+
+tenet_voice_abroad = {
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			country_tenets_influence_produces_add = 0.4
+			diplo_weight_mult = 0.1
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			country_tenets_influence_produces_add = 0.8
+			diplo_weight_mult = 0.2
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			country_tenets_influence_produces_add = 1.2
+			diplo_weight_mult = 0.3
+		}
+	}
+}

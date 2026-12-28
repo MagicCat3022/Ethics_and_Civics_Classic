@@ -1,0 +1,4 @@
+# Colony Ideological Reach per 100 workforce of a job
+@farmer_ideological_reach = 8
+@miner_ideological_reach = 8
+@healthcare_ideological_reach = 10

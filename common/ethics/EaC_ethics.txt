@@ -262,6 +262,10 @@ ethic_authoritarian = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = authoritarian
+		}
 		modifier = {
 			factor = 0
 			NOR = {
@@ -732,6 +736,10 @@ ethic_egalitarian = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = egalitarian
+		}
 		modifier = {
 			factor = 0
 			NOR = {
@@ -1263,6 +1271,10 @@ ethic_xenophobe = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = xenophobe
+		}
 		modifier = {
 			factor = 0
 			NOR = {
@@ -1789,6 +1801,10 @@ ethic_xenophile = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = xenophile
+		}
 		modifier = {
 			factor = 0
 			NOR = {
@@ -2345,6 +2361,10 @@ ethic_militarist = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = militarist
+		}
 		modifier = {
 			factor = 0
 			NOR = {
@@ -2793,6 +2813,10 @@ ethic_pacifist = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = pacifist
+		}
 		modifier = {
 			factor = 0
 			NOR = {
@@ -3223,6 +3247,10 @@ ethic_spiritualist = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = spiritualist
+		}
 		modifier = {
 			factor = 0
 			NOR = {
@@ -3703,6 +3731,10 @@ ethic_materialist = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = materialist
+		}
 		modifier = {
 			factor = 0
 			NOR = {
