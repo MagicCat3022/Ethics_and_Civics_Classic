@@ -569,3 +569,8 @@
  per_untouched_world: "$NAME$ per habitable uncolonized world within our borders: $VALUE$ (Max: §H10§! worlds)"
  per_crime_capped: "$NAME$ per point of Crime on the Colony: $VALUE$ (Max: §H50§! Crime)"
  mod_country_tenets_unity_produces_add: "$mod_country_base_unity_produces_add$"
+
+# Ideological reach from jobs
+ FROM_FARMERS: "[farmer.GetNamePlural]"
+ FROM_MINERS: "[miner.GetNamePlural]"
+ FROM_MEDICAL_WORKERS: "[healthcare.GetNamePlural]"
