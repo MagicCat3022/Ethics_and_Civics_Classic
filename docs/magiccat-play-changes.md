@@ -274,6 +274,8 @@ Branch `feature/custom-ethic-ideologies`, merged here.
   Industrialist, Cooperative and Competitive ideologies.
 - Every ethic gains attraction from the followers of its ideology, as in vanilla.
 - Eight sprites cover the `_forceofwill` versions of the four ethics' council agendas.
+- The `_forceofwill` versions of the four ethics' agendas grant their `_forceofwill_finish`
+  modifiers, which add -10% ideology upkeep and +10% ideological reach.
 
 ### Limits
 

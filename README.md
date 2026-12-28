@@ -80,5 +80,5 @@ The OOS tools live on branch `stellaris-oos-tools`, in `tools/stellaris_oos/` (s
 | Assembly Patterns and Construction Templates each give Tankbound empires +10% automated workforce efficiency. | `common/technology/PrimPlayers_00_eng_tech.txt` |
 | The Ecocentrist, Industrialist, Cooperative and Competitive ethics have ideology tenets, Culture Worker bonuses, ideological building attraction and ideological reach from jobs. Every ethic can get Voice Abroad. | `common/ideologies/tenets/ecc_tenets.txt`, `common/pop_jobs/02_specialist_jobs_EaC.txt`, `common/inline_scripts/`, `localisation/` |
 | Every ethic is more attractive when its ideology is strong. | `common/ethics/` |
-| The Willpower versions of eight council agendas have icons. | `interface/icons/ecc_icons.gfx` |
+| The Willpower versions of eight council agendas have icons and grant their own rewards. | `interface/icons/ecc_icons.gfx`, `common/council_agendas/ethic_rebuild_council_agendas_ethics.txt`, `common/static_modifiers/ethic_rebuild_forceofwill.txt` |
 | Windows installer for this build. | `install.ps1`, `install.cmd` |
