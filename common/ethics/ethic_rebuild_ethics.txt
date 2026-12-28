@@ -229,6 +229,10 @@ ethic_green = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = green
+		}
 		modifier = {
 			factor = 0
 			NOR = {
@@ -625,6 +629,10 @@ ethic_industrial = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = industrial
+		}
 		modifier = {
 			factor = 0
 			NOR = {
@@ -978,6 +986,10 @@ ethic_socialism = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = socialism
+		}
 		modifier = {
 			factor = 0
 			NOR = {
@@ -1367,6 +1379,10 @@ ethic_capitalism = {
 	# This = Country
 	country_attraction = {
 		base = 1
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = capitalism
+		}
 		modifier = {
 			factor = 0
 			NOR = {
