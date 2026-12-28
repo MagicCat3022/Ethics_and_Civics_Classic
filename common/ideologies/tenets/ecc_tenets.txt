@@ -143,6 +143,65 @@ tenet_small_footprint = {
 	}
 }
 
+tenet_rewilding = {
+	ethics = { ethic_green }
+	first_tier = 1
+
+	tier = {
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_nomadic = no }
+			}
+			planet_jobs_produces_mult = 0.01
+			planet_stability_add = 0.4
+			mult = value:ecc_natural_blocker_count_capped
+			fix_key = per_natural_blocker_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			planet_jobs_produces_mult = 0.03
+			planet_stability_add = 3
+		}
+	}
+
+	tier = {
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_nomadic = no }
+			}
+			planet_jobs_produces_mult = 0.02
+			planet_stability_add = 0.7
+			mult = value:ecc_natural_blocker_count_capped
+			fix_key = per_natural_blocker_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			planet_jobs_produces_mult = 0.06
+			planet_stability_add = 5
+		}
+	}
+
+	tier = {
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_nomadic = no }
+			}
+			planet_jobs_produces_mult = 0.03
+			planet_stability_add = 1
+			mult = value:ecc_natural_blocker_count_capped
+			fix_key = per_natural_blocker_capped
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			planet_jobs_produces_mult = 0.1
+			planet_stability_add = 7
+		}
+	}
+}
+
 inline_script = {
 	script = forceofwill/tenet_propagandism
 	ETHIC = green
