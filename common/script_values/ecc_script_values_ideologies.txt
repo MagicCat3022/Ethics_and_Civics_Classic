@@ -21,3 +21,10 @@ ecc_planet_crime_capped = {
 	mult = trigger:planet_crime
 	max = 50
 }
+
+# Scope: colony
+ecc_natural_blocker_count_capped = {
+	base = 0
+	add = value:natural_blocker_count
+	max = 10
+}
