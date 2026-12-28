@@ -15,11 +15,11 @@ ecc_untouched_world_count = {
 	max = 10
 }
 
-# Scope: colony
-ecc_planet_crime_capped = {
+# Scope: country
+ecc_commercial_pact_count_capped = {
 	base = 1
-	mult = trigger:planet_crime
-	max = 50
+	mult = trigger:num_commercial_pacts
+	max = 10
 }
 
 # Scope: colony

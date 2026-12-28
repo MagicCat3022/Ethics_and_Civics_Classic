@@ -72,13 +72,48 @@ spriteTypes = {
 		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
 	}
 	spriteType = {
-		name = "GFX_tenet_caveat_emptor"
+		name = "GFX_tenet_venture_capital"
 		texturefile = "gfx/interface/icons/tenets/tenet_consumerism.dds"
 		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
 	}
 	spriteType = {
 		name = "GFX_tenet_climb_the_ladder"
 		texturefile = "gfx/interface/icons/tenets/tenet_epistocracy.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_small_footprint"
+		texturefile = "gfx/interface/icons/tenets/tenet_seclusionism.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_great_works"
+		texturefile = "gfx/interface/icons/tenets/tenet_engineering.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_pooled_reserves"
+		texturefile = "gfx/interface/icons/tenets/tenet_autonomy.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_care_for_all"
+		texturefile = "gfx/interface/icons/tenets/tenet_humility.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_open_market"
+		texturefile = "gfx/interface/icons/tenets/tenet_networking.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_side_hustle"
+		texturefile = "gfx/interface/icons/tenets/tenet_free_passage.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_voice_abroad"
+		texturefile = "gfx/interface/icons/tenets/tenet_concordance.dds"
 		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
 	}
 }
