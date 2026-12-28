@@ -307,6 +307,65 @@ tenet_extraction_mandate = {
 	}
 }
 
+tenet_industrial_byproducts = {
+	ethics = { ethic_industrial }
+	first_tier = 1
+
+	tier = {
+		triggered_country_modifier = {
+			planet_metallurgists_volatile_motes_produces_add = 0.1
+			planet_technician_exotic_gases_produces_add = 0.1
+			country_volatile_motes_produces_mult = 0.05
+			country_exotic_gases_produces_mult = 0.05
+			country_rare_crystals_produces_mult = 0.05
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			planet_miners_rare_crystals_produces_add = 0.1
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			arkship_harvest_resources_rare_crystals_produces_mult = 0.1
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_metallurgists_volatile_motes_produces_add = 0.2
+			planet_technician_exotic_gases_produces_add = 0.2
+			country_volatile_motes_produces_mult = 0.1
+			country_exotic_gases_produces_mult = 0.1
+			country_rare_crystals_produces_mult = 0.1
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			planet_miners_rare_crystals_produces_add = 0.2
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			arkship_harvest_resources_rare_crystals_produces_mult = 0.2
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = {
+			planet_metallurgists_volatile_motes_produces_add = 0.3
+			planet_technician_exotic_gases_produces_add = 0.3
+			country_volatile_motes_produces_mult = 0.15
+			country_exotic_gases_produces_mult = 0.15
+			country_rare_crystals_produces_mult = 0.15
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = no }
+			planet_miners_rare_crystals_produces_add = 0.3
+		}
+		triggered_country_modifier = {
+			potential = { is_nomadic = yes }
+			arkship_harvest_resources_rare_crystals_produces_mult = 0.3
+		}
+	}
+}
+
 tenet_great_works = {
 	ethics = { ethic_industrial }
 	first_tier = 1

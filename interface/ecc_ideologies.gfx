@@ -121,4 +121,9 @@ spriteTypes = {
 		texturefile = "gfx/interface/icons/tenets/tenet_harmonicism.dds"
 		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
 	}
+	spriteType = {
+		name = "GFX_tenet_industrial_byproducts"
+		texturefile = "gfx/interface/icons/tenets/tenet_techno_synergy.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
 }
