@@ -3636,6 +3636,23 @@ culture_worker = {
 			trigger = { owner? = { has_ethic = ethic_absolute_egalitarian } }
 			trade = 4
 		}
+
+		# Industrialist mineral and energy bonus per tier
+		produces = {
+			trigger = { owner? = { has_ethic = ethic_industrial } }
+			minerals = 0.6
+			energy = 0.4
+		}
+		produces = {
+			trigger = { owner? = { has_ethic = ethic_fanatic_industrial } }
+			minerals = 1.2
+			energy = 0.8
+		}
+		produces = {
+			trigger = { owner? = { has_ethic = ethic_absolute_industrial } }
+			minerals = 2.4
+			energy = 1.6
+		}
 	}
 
 	# Base amenities + Governing Ethics Attraction
@@ -3740,6 +3757,48 @@ culture_worker = {
 	triggered_planet_modifier = {
 		potential = { owner? = { has_ethic = ethic_absolute_xenophile } }
 		planet_pops_upkeep_mult = -0.04
+	}
+
+	# Ecocentrist Habitability per tier
+	triggered_planet_modifier = {
+		potential = { owner? = { has_ethic = ethic_green } }
+		pop_environment_tolerance = 0.01
+	}
+	triggered_planet_modifier = {
+		potential = { owner? = { has_ethic = ethic_fanatic_green } }
+		pop_environment_tolerance = 0.02
+	}
+	triggered_planet_modifier = {
+		potential = { owner? = { has_ethic = ethic_absolute_green } }
+		pop_environment_tolerance = 0.04
+	}
+
+	# Cooperative Worker Happiness per tier
+	triggered_planet_modifier = {
+		potential = { owner? = { has_ethic = ethic_socialism } }
+		pop_cat_worker_happiness = 0.02
+	}
+	triggered_planet_modifier = {
+		potential = { owner? = { has_ethic = ethic_fanatic_socialism } }
+		pop_cat_worker_happiness = 0.04
+	}
+	triggered_planet_modifier = {
+		potential = { owner? = { has_ethic = ethic_absolute_socialism } }
+		pop_cat_worker_happiness = 0.08
+	}
+
+	# Competitive Trade Output per tier
+	triggered_planet_modifier = {
+		potential = { owner? = { has_ethic = ethic_capitalism } }
+		planet_jobs_trade_produces_mult = 0.01
+	}
+	triggered_planet_modifier = {
+		potential = { owner? = { has_ethic = ethic_fanatic_capitalism } }
+		planet_jobs_trade_produces_mult = 0.02
+	}
+	triggered_planet_modifier = {
+		potential = { owner? = { has_ethic = ethic_absolute_capitalism } }
+		planet_jobs_trade_produces_mult = 0.04
 	}
 	
 	triggered_planet_modifier = {
