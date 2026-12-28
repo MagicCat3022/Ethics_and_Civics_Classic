@@ -40,4 +40,45 @@ spriteTypes = {
 		texturefile = "gfx/interface/icons/tenets/tenet_strategism_capitalism.dds"
 		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
 	}
+	# These tenets use vanilla icons
+	spriteType = {
+		name = "GFX_tenet_untouched_worlds"
+		texturefile = "gfx/interface/icons/tenets/tenet_environmentalism.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_biophilia"
+		texturefile = "gfx/interface/icons/tenets/tenet_life_reverence.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_full_throttle"
+		texturefile = "gfx/interface/icons/tenets/tenet_crucible_principle.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_extraction_mandate"
+		texturefile = "gfx/interface/icons/tenets/tenet_self_sufficiency.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_from_each_to_each"
+		texturefile = "gfx/interface/icons/tenets/tenet_laterality.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_worker_councils"
+		texturefile = "gfx/interface/icons/tenets/tenet_participation.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_caveat_emptor"
+		texturefile = "gfx/interface/icons/tenets/tenet_consumerism.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tenet_climb_the_ladder"
+		texturefile = "gfx/interface/icons/tenets/tenet_epistocracy.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
 }

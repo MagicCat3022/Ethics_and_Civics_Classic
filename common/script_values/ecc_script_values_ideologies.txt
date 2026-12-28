@@ -1,0 +1,23 @@
+# Scope: country
+# Planets within borders that could hold a colony and have none
+ecc_untouched_world_count = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = count_planet_within_border
+		parameters = {
+			limit = {
+				is_colonizable = yes
+				is_colony = no
+			}
+		}
+		mode = add
+	}
+	max = 10
+}
+
+# Scope: colony
+ecc_planet_crime_capped = {
+	base = 1
+	mult = trigger:planet_crime
+	max = 50
+}
