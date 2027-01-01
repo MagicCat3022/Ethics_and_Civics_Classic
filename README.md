@@ -67,18 +67,8 @@ The OOS tools live on branch `stellaris-oos-tools`, in `tools/stellaris_oos/` (s
 
 | Change | Files |
 |---|---|
-| Bio-Trophy Processing ranks below the bio_trophy job for bio-trophy pops; other pops still convert. | `common/pop_jobs/ethic_rebuild_jobs.txt` |
 | Genetic Perfection counts the species' traits for its bonus, so every machine computes the same value. Its augment_appreciation workforce branch is dropped. | `magiccat_extras/purity_fix/common/inline_scripts/pop_categories/social_classes_triggered_modifiers.txt` |
 | Evolutionary Predators counts the species' traits for its empire size reduction, so every machine computes the same value. | `magiccat_extras/purity_fix/common/inline_scripts/pop_categories/social_classes_triggered_modifiers.txt`, `common/inline_scripts/pop_categories/social_classes_triggered_modifiers_no_happiness.txt` |
-| Ideologies of the green, industrial, socialism and capitalism ethics have flag emblems. Creating one crashed the game. | `flags/ideologies/ethic_*/` |
-| Those ideologies have name formats, and ecocentric and industrial load with their ethic and faction. | `common/random_names/ecc_ideology_names.txt`, `localisation/english/ecc_ideology_names_l_english.yml`, `common/ideologies/ecc_ideology_types.txt` |
-| Both Synthetic oligarchy authorities show their +10% ruler output per Enforcer. | `common/governments/authorities/EaC_authorities.txt` |
-| Megacity Architects and Megacity Industries can take Arcology Project as their second ascension perk, with or without the Megacorp DLC. | `common/ascension_perks/ethic_rebuild_ascension_perks.txt` |
-| The Machine Cult tooltips of machine empires show readable text and a working Latent Machine Spirit link. | `localisation/` |
-| Settled empires can pick the Belligerent diplomatic stance. | `common/policies/ethic_rebuild_policies.txt` |
-| Factions of the green, industrial, socialism and capitalism ethics can become fanatic. | `common/scripted_triggers/ethic_10_scripted_triggers_forceofwill.txt` |
-| Assembly Patterns and Construction Templates each give Tankbound empires +10% automated workforce efficiency. | `common/technology/PrimPlayers_00_eng_tech.txt` |
 | The Ecocentrist, Industrialist, Cooperative and Competitive ethics have ideology tenets, Culture Worker bonuses, ideological building attraction and ideological reach from jobs. Every ethic can get Voice Abroad. | `common/ideologies/tenets/ecc_tenets.txt`, `common/pop_jobs/02_specialist_jobs_EaC.txt`, `common/inline_scripts/`, `localisation/` |
 | Every ethic is more attractive when its ideology is strong. | `common/ethics/` |
-| The Willpower versions of eight council agendas have icons and grant their own rewards. | `interface/icons/ecc_icons.gfx`, `common/council_agendas/ethic_rebuild_council_agendas_ethics.txt`, `common/static_modifiers/ethic_rebuild_forceofwill.txt` |
 | Windows installer for this build. | `install.ps1`, `install.cmd` |

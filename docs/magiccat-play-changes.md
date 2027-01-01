@@ -1,7 +1,8 @@
 # MagicCat fixes build: changes and how we found them
 
-This file covers every change on `magiccat-play` relative to upstream `main` (`82adaf68`), as of
-2026-12-27. The game version is Stellaris 4.6.2. Our mod set: Ethics and Civics Classic (EaC),
+This file covers the changes we made on `magiccat-play`. The branch contains upstream `main` up to
+`ab376dd4` (2026-12-31). Sections 2, 3 and 4 to 9 are also in upstream `main`, and each names its
+pull request. The game version is Stellaris 4.6.2. Our mod set: Ethics and Civics Classic (EaC),
 Gigastructural Engineering, Tech Tiers Revealed, UI Overhaul Dynamic with its EaC and Giga
 patches, and Cybrxkhan's namelists.
 
@@ -72,7 +73,7 @@ BIG BELLAY 5 desync.
 
 ## 2. Ideology crash
 
-Commits `74f82048`, `e80e849a`, `b4c9e9b7`.
+Commits `74f82048`, `e80e849a`, `b4c9e9b7`. In upstream as PR #143.
 
 ### Change
 
@@ -121,7 +122,7 @@ industrial loaded with no ethic and no faction.
 
 ## 3. Bio-Trophy Processing loop
 
-Commits `f361e79a`, `1e0d9245`. File: `common/pop_jobs/ethic_rebuild_jobs.txt`.
+Commits `f361e79a`, `1e0d9245`. File: `common/pop_jobs/ethic_rebuild_jobs.txt`. In upstream as PR #145.
 
 ### Change
 
@@ -176,16 +177,15 @@ each genetic modification, so the script value gives the same number in normal p
 
 ## 4. Synthetic oligarchy tooltip
 
-Commit `3d53587f`. File: `common/governments/authorities/EaC_authorities.txt`.
+Commit `3d53587f`. File: `common/governments/authorities/EaC_authorities.txt`. In upstream as PR #146.
 
 Both Synthetic oligarchy authorities use the tooltip key `auth_synth_oligarch_ruler_enforcers_tt`,
 which shows "Ruler Resource Output per Enforcer: +10%". The key `auth_cyber_oligarch_ruler_enforcers_tt`
-has no text in the game or the mod. Only the description changes. Upstream made the same change in
-`afb90580` and reverted that whole commit in `82adaf68`.
+has no text in the game or the mod. Only the description changes.
 
 ## 5. Arcology Project with Megacity Architects
 
-Commit `614142dd`. File: `common/ascension_perks/ethic_rebuild_ascension_perks.txt`.
+Commit `614142dd`. File: `common/ascension_perks/ethic_rebuild_ascension_perks.txt`. In upstream as PR #141.
 
 ### Change
 
@@ -200,7 +200,8 @@ civics' vanilla tooltip promises the perk after one other perk, but EaC always r
 
 ## 6. Machine Cult tooltips
 
-Commits `d058b63c`, `583f81b6`. Files: `localisation/`, in every language that has the text.
+Commits `d058b63c`, `583f81b6`. Files: `localisation/`, in every language that has the text. In
+upstream as PR #142.
 
 ### Change
 
@@ -217,7 +218,7 @@ key names. Only the text changes.
 
 ## 7. Belligerent stance
 
-Commit `5f88364c`. File: `common/policies/ethic_rebuild_policies.txt`.
+Commit `5f88364c`. File: `common/policies/ethic_rebuild_policies.txt`. In upstream as PR #144.
 
 ### Change
 
@@ -231,7 +232,8 @@ stance. The check is hidden, so the tooltip did not show what blocked the stance
 
 ## 8. Fanatic factions of the EaC ethics
 
-Commit `f2f8a9fe`. File: `common/scripted_triggers/ethic_10_scripted_triggers_forceofwill.txt`.
+Commit `f2f8a9fe`. File: `common/scripted_triggers/ethic_10_scripted_triggers_forceofwill.txt`. In
+upstream as PR #147.
 
 ### Change
 
@@ -247,7 +249,7 @@ The vanilla triggers list only the eight vanilla ethics and return false for any
 
 ## 9. Automated workforce of Tankbound empires
 
-Commit `39479b1d`. File: `common/technology/PrimPlayers_00_eng_tech.txt`.
+Commit `39479b1d`. File: `common/technology/PrimPlayers_00_eng_tech.txt`. In upstream as PR #148.
 
 ### Change
 
@@ -273,9 +275,9 @@ Branch `feature/custom-ethic-ideologies`, merged here.
 - Farmers, Miners, Medical Workers and Traders add ideological reach for the Ecocentrist,
   Industrialist, Cooperative and Competitive ideologies.
 - Every ethic gains attraction from the followers of its ideology, as in vanilla.
-- Eight sprites cover the `_forceofwill` versions of the four ethics' council agendas.
-- The `_forceofwill` versions of the four ethics' agendas grant their `_forceofwill_finish`
-  modifiers, which add -10% ideology upkeep and +10% ideological reach.
+- The `_forceofwill` versions of the four ethics' agendas have icons and grant their
+  `_forceofwill_finish` modifiers, which add -10% ideology upkeep and +10% ideological reach.
+  Upstream has the same icons and rewards in `693f1583`.
 
 ### Limits
 

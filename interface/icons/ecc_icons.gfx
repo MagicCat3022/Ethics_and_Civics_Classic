@@ -102,15 +102,7 @@ spriteTypes = {
 		texturefile = "gfx/interface/icons/agenda_icons/agenda_environmental_stewards.dds"
 	}
 	spriteType = {
-		name = "GFX_council_agenda_icon_agenda_environmental_stewards_forceofwill"
-		texturefile = "gfx/interface/icons/agenda_icons/agenda_environmental_stewards.dds"
-	}
-	spriteType = {
 		name = "GFX_council_agenda_icon_agenda_environmental_stewards_nomads"
-		texturefile = "gfx/interface/icons/agenda_icons/agenda_environmental_stewards.dds"
-	}
-	spriteType = {
-		name = "GFX_council_agenda_icon_agenda_environmental_stewards_nomads_forceofwill"
 		texturefile = "gfx/interface/icons/agenda_icons/agenda_environmental_stewards.dds"
 	}
 	spriteType = {
@@ -118,15 +110,7 @@ spriteTypes = {
 		texturefile = "gfx/interface/icons/agenda_icons/agenda_production_goals.dds"
 	}
 	spriteType = {
-		name = "GFX_council_agenda_icon_agenda_production_goals_forceofwill"
-		texturefile = "gfx/interface/icons/agenda_icons/agenda_production_goals.dds"
-	}
-	spriteType = {
 		name = "GFX_council_agenda_icon_agenda_production_goals_nomads"
-		texturefile = "gfx/interface/icons/agenda_icons/agenda_production_goals.dds"
-	}
-	spriteType = {
-		name = "GFX_council_agenda_icon_agenda_production_goals_nomads_forceofwill"
 		texturefile = "gfx/interface/icons/agenda_icons/agenda_production_goals.dds"
 	}
 	spriteType = {
@@ -134,15 +118,7 @@ spriteTypes = {
 		texturefile = "gfx/interface/icons/agenda_icons/agenda_quarterly_budget_review.dds"
 	}
 	spriteType = {
-		name = "GFX_council_agenda_icon_agenda_quarterly_budget_review_forceofwill"
-		texturefile = "gfx/interface/icons/agenda_icons/agenda_quarterly_budget_review.dds"
-	}
-	spriteType = {
 		name = "GFX_council_agenda_icon_agenda_quarterly_budget_review_corp"
-		texturefile = "gfx/interface/icons/agenda_icons/agenda_quarterly_budget_review.dds"
-	}
-	spriteType = {
-		name = "GFX_council_agenda_icon_agenda_quarterly_budget_review_corp_forceofwill"
 		texturefile = "gfx/interface/icons/agenda_icons/agenda_quarterly_budget_review.dds"
 	}
 	spriteType = {
@@ -150,15 +126,7 @@ spriteTypes = {
 		texturefile = "gfx/interface/icons/agenda_icons/agenda_wealth_redistribution.dds"
 	}
 	spriteType = {
-		name = "GFX_council_agenda_icon_agenda_wealth_redistribution_forceofwill"
-		texturefile = "gfx/interface/icons/agenda_icons/agenda_wealth_redistribution.dds"
-	}
-	spriteType = {
 		name = "GFX_council_agenda_icon_agenda_wealth_redistribution_corp"
-		texturefile = "gfx/interface/icons/agenda_icons/agenda_wealth_redistribution.dds"
-	}
-	spriteType = {
-		name = "GFX_council_agenda_icon_agenda_wealth_redistribution_corp_forceofwill"
 		texturefile = "gfx/interface/icons/agenda_icons/agenda_wealth_redistribution.dds"
 	}
 	# Faction Icons
@@ -208,6 +176,38 @@ spriteTypes = {
 		name = "GFX_faction_icon_environmentalists_nomads"
 		textureFile = "gfx/interface/icons/factions/types/faction_icons_environmentalists_nomads.dds"
 		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_council_agenda_icon_agenda_environmental_stewards_forceofwill"
+		texturefile = "gfx/interface/icons/agenda_icons/agenda_environmental_stewards.dds"
+	}
+	spriteType = {
+		name = "GFX_council_agenda_icon_agenda_environmental_stewards_nomads_forceofwill"
+		texturefile = "gfx/interface/icons/agenda_icons/agenda_environmental_stewards.dds"
+	}
+	spriteType = {
+		name = "GFX_council_agenda_icon_agenda_production_goals_forceofwill"
+		texturefile = "gfx/interface/icons/agenda_icons/agenda_production_goals.dds"
+	}
+	spriteType = {
+		name = "GFX_council_agenda_icon_agenda_production_goals_nomads_forceofwill"
+		texturefile = "gfx/interface/icons/agenda_icons/agenda_production_goals.dds"
+	}
+	spriteType = {
+		name = "GFX_council_agenda_icon_agenda_wealth_redistribution_forceofwill"
+		texturefile = "gfx/interface/icons/agenda_icons/agenda_wealth_redistribution.dds"
+	}
+	spriteType = {
+		name = "GFX_council_agenda_icon_agenda_wealth_redistribution_corp_forceofwill"
+		texturefile = "gfx/interface/icons/agenda_icons/agenda_wealth_redistribution.dds"
+	}
+	spriteType = {
+		name = "GFX_council_agenda_icon_agenda_quarterly_budget_review_forceofwill"
+		texturefile = "gfx/interface/icons/agenda_icons/agenda_quarterly_budget_review.dds"
+	}
+	spriteType = {
+		name = "GFX_council_agenda_icon_agenda_quarterly_budget_review_corp_forceofwill"
+		texturefile = "gfx/interface/icons/agenda_icons/agenda_quarterly_budget_review.dds"
 	}
 	# Jobs
 	spriteType = {
