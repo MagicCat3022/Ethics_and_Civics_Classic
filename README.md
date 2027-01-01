@@ -71,4 +71,5 @@ The OOS tools live on branch `stellaris-oos-tools`, in `tools/stellaris_oos/` (s
 | Evolutionary Predators counts the species' traits for its empire size reduction, so every machine computes the same value. | `magiccat_extras/purity_fix/common/inline_scripts/pop_categories/social_classes_triggered_modifiers.txt`, `common/inline_scripts/pop_categories/social_classes_triggered_modifiers_no_happiness.txt` |
 | The Ecocentrist, Industrialist, Cooperative and Competitive ethics have ideology tenets, Culture Worker bonuses, ideological building attraction and ideological reach from jobs. Every ethic can get Voice Abroad. | `common/ideologies/tenets/ecc_tenets.txt`, `common/pop_jobs/02_specialist_jobs_EaC.txt`, `common/inline_scripts/`, `localisation/` |
 | Every ethic is more attractive when its ideology is strong. | `common/ethics/` |
+| Subspace Drive has one definition, with its research weight of 200. | `common/technology/ethic_rebuild_phys_tech.txt` |
 | Windows installer for this build. | `install.ps1`, `install.cmd` |

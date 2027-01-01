@@ -285,7 +285,26 @@ Branch `feature/custom-ethic-ideologies`, merged here.
 - Languages other than English show English text for the tenets.
 - Nobody has checked the bonus amounts in play.
 
-## 11. Installer
+## 11. Subspace Drive weight
+
+Commit `b2967d5c`. File: `common/technology/ethic_rebuild_phys_tech.txt`.
+
+### Change
+
+`tech_subspace_drive` is defined only in `common/technology/PrimPlayers_00_phys_tech.txt`.
+
+### Why
+
+Upstream commit `693f1583` added a second definition to `ethic_rebuild_phys_tech.txt`, and the game
+uses that one. Its weight is `@tier0weight3`, which that file does not define, so the game uses its
+default weight of 10. The tech is open to empires that hold the Lost Colony specimen.
+
+### How we tested it
+
+In a new game with the specimen, the console command `techweights phy` shows Subspace Drive at 10
+with both definitions and at 200 with one. Without the specimen the tech is not in the list.
+
+## 12. Installer
 
 Commits `5301459e`, `ac6640ac`, `33acbf2f`, `e6846a57`, `b4c9e9b7`.
 
